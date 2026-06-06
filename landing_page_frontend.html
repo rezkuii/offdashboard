@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheetForge - Toolkit Spreadsheet Otomatis untuk Profesional</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        slate: {
+                            950: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .active-tab {
+            background-color: #ffffff;
+            color: #15803d;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="bg-brand-600 p-2 rounded-lg text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-slate-900">Sheet<span class="text-brand-600">Forge</span></span>
+            </div>
+            <div>
+                <a href="#koleksi-produk" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">
+                    Lihat Template
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative py-20 overflow-hidden bg-gradient-to-b from-brand-50 via-white to-slate-50">
+        <div class="max-w-4xl mx-auto text-center px-4 relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.1] mb-6">
+                Kerja Cerdas dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-700">Spreadsheet Otomatis</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+                Hentikan pengerjaan laporan manual yang membosankan dan rentan error. Akses instan kalkulator premium siap pakai untuk meningkatkan produktivitas Anda dalam hitungan detik.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#koleksi-produk" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 hover:shadow-lg hover:shadow-brand-500/20 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 text-center">
+                    Pilih Template Mulai Rp49k
+                </a>
+                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                    <svg class="w-5 h-5 text-brand-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Sekali Bayar & Bebas Update</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background Grid Decoration -->
+        <div class="absolute inset-0 pointer-events-none opacity-40" style="background-image: radial-gradient(#22c55e 1px, transparent 1px); background-size: 24px 24px;"></div>
+    </section>
+
+    <!-- MAIN PRODUCT SECTION WITH TAB SWITCHER -->
+    <main id="koleksi-produk" class="max-w-5xl mx-auto px-4 py-12 scroll-mt-20">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-slate-950">Pilih Toolkit Sesuai Kebutuhan Anda</h2>
+            <p class="text-slate-500 mt-2">Pilih tab di bawah ini untuk melihat demo interaktif cara kerjanya sebelum membeli.</p>
+        </div>
+
+        <!-- Tab Header Switcher -->
+        <div class="bg-slate-200/60 p-1.5 rounded-2xl flex flex-col md:flex-row gap-1 max-w-3xl mx-auto mb-12 border border-slate-200">
+            <button onclick="switchTab('shopee-master')" id="tab-btn-shopee-master" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 active-tab flex items-center justify-center gap-2">
+                🛍️ Shopee Master Engine
+                <span class="bg-brand-100 text-brand-700 text-xs px-2 py-0.5 rounded-full">Rp 99k</span>
+            </button>
+            <button onclick="switchTab('shopee-ads')" id="tab-btn-shopee-ads" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 flex items-center justify-center gap-2">
+                📊 Shopee Ads Intelligence
+                <span class="bg-brand-100 text-brand-700 text-xs px-2 py-0.5 rounded-full">Rp 49k</span>
+            </button>
+            <button onclick="switchTab('tiktok-master')" id="tab-btn-tiktok-master" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 flex items-center justify-center gap-2">
+                🎵 Tiktok Master Engine
+                <span class="bg-brand-100 text-brand-700 text-xs px-2 py-0.5 rounded-full">Rp 99k</span>
+            </button>
+        </div>
+
+        <!-- TAB CONTENT HOUSING -->
+        <div class="relative bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-100 p-6 md:p-10 transition-all duration-300 min-h-[500px]">
+            
+            <!-- PRODUCT 1: SHOPEE MASTER ENGINE -->
+            <div id="content-shopee-master" class="tab-content block transition-all duration-500">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Text Info (Left) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-block bg-orange-50 text-orange-700 text-xs font-bold px-3 py-1 rounded-md">
+                            Best Seller
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-950">Shopee Master Engine</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Merapikan ribuan baris data penjualan mentah dari ekspor Shopee Seller Centre langsung ke dalam level produk secara otomatis dan instan.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Merapikan ribuan baris data penjualan dalam level produk</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Performa produk terpantau dinamis</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Performa Iklan tersinkronisasi otomatis</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Stok Real Time terkontrol</span>
+                            </li>
+                        </ul>
+                        <div class="pt-4 border-t border-slate-100">
+                            <div class="flex items-baseline gap-2 mb-4">
+                                <span class="text-3xl font-extrabold text-slate-900">Rp 99.000</span>
+                                <span class="text-sm text-slate-400 line-through">Rp 299.000</span>
+                            </div>
+                            <button onclick="openCheckout('shopee-master')" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md shadow-brand-500/10 hover:shadow-lg flex items-center justify-center gap-2">
+                                <span>Beli Instant & Download Sekarang</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Interactive Simulation (Right) -->
+                    <div class="lg:col-span-7 bg-slate-900 p-5 rounded-2xl border border-slate-800 text-slate-300">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                            <span class="text-xs font-mono text-slate-500">shopee_sales_cleaner.xlsx</span>
+                            <div class="flex space-x-1.5">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">💡 Klik tombol "Rapikan Data Penjualan" untuk melihat visualisasi dashboard dari ribuan baris data mentah!</p>
+                        
+                        <!-- Table Data -->
+                        <div class="overflow-x-auto text-xs font-mono">
+                            <table class="w-full text-left" id="shopee-table">
+                                <thead class="bg-slate-800 text-slate-400">
+                                    <tr>
+                                        <th class="p-2">No. Pesanan</th>
+                                        <th class="p-2">Nama Produk (Mentah)</th>
+                                        <th class="p-2 text-right">Harga</th>
+                                        <th class="p-2 text-right">Stok</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="p-2 border-b border-slate-800/50">2406A129</td>
+                                        <td class="p-2 border-b border-slate-800/50">Kaos Polos Cotton Combed [Hitam - L]</td>
+                                        <td class="p-2 text-right border-b border-slate-800/50">Rp 45.000</td>
+                                        <td class="p-2 text-right border-b border-slate-800/50">84</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border-b border-slate-800/50">2406B930</td>
+                                        <td class="p-2 border-b border-slate-800/50">Kaos Polos Cotton Combed [Putih - M]</td>
+                                        <td class="p-2 text-right border-b border-slate-800/50">Rp 45.000</td>
+                                        <td class="p-2 text-right border-b border-slate-800/50">120</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">2406C421</td>
+                                        <td class="p-2">Kaos Polos Cotton Combed [Hitam - L]</td>
+                                        <td class="p-2 text-right">Rp 45.000</td>
+                                        <td class="p-2 text-right">83</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Clean Consolidated Dashboard (Hidden at start) -->
+                            <div id="shopee-result" class="hidden mt-4 pt-4 border-t-2 border-dashed border-slate-700 bg-emerald-950/20 p-3 rounded-lg">
+                                <h4 class="text-xs font-bold text-brand-500 mb-2">PRODUK LEVEL REPORT & STOK REAL-TIME:</h4>
+                                <table class="w-full text-left mb-2">
+                                    <thead class="text-slate-400 border-b border-slate-800">
+                                        <tr>
+                                            <th class="p-1">Produk Tunggal</th>
+                                            <th class="p-1 text-right">Total Terjual</th>
+                                            <th class="p-1 text-right">Stok Sisa</th>
+                                            <th class="p-1 text-right text-brand-400">Total Omset</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="p-1 text-white font-bold">Kaos Hitam (L)</td>
+                                            <td class="p-1 text-right">2 pcs</td>
+                                            <td class="p-1 text-right">83</td>
+                                            <td class="p-1 text-right text-brand-500 font-bold">Rp 90.000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-1 text-white font-bold">Kaos Putih (M)</td>
+                                            <td class="p-1 text-right">1 pcs</td>
+                                            <td class="p-1 text-right">120</td>
+                                            <td class="p-1 text-right text-brand-500 font-bold">Rp 45.000</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <!-- Simplified Chart -->
+                                <div>
+                                    <span class="text-[10px] text-slate-500">Visual Performa Penjualan Produk:</span>
+                                    <div class="space-y-1 mt-1">
+                                        <div>
+                                            <div class="flex justify-between text-[10px] mb-0.5"><span>Kaos Hitam (L)</span><span>Rp 90rb</span></div>
+                                            <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden"><div class="bg-brand-500 h-full rounded-full transition-all duration-1000" style="width: 100%"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-[10px] mb-0.5"><span>Kaos Putih (M)</span><span>Rp 45rb</span></div>
+                                            <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden"><div class="bg-brand-500 h-full rounded-full transition-all duration-1000" style="width: 50%"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 flex justify-end">
+                            <button onclick="simulateShopeeMaster()" id="shopee-sim-btn" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold py-2 px-4 rounded-lg flex items-center gap-1.5 transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                                <span>Rapikan Data Penjualan</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2: SHOPEE ADS INTELLIGENCE -->
+            <div id="content-shopee-ads" class="tab-content hidden transition-all duration-500">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Text Info (Left) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-block bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-md">
+                            Best Value
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-950">Shopee Ads Intelligence</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Bandingkan dan evaluasi efektivitas kampanye iklan Anda. Kelompokkan performa iklan data terbaru vs data sebelumnya untuk menghentikan iklan boncos secepatnya.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Merapikan ribuan baris data iklan dalam level produk</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Performa iklan data sebelumnya terorganisir</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Performa Iklan data terbaru ter-update otomatis</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Stok Real Time terkoneksi</span>
+                            </li>
+                        </ul>
+                        <div class="pt-4 border-t border-slate-100">
+                            <div class="flex items-baseline gap-2 mb-4">
+                                <span class="text-3xl font-extrabold text-slate-900">Rp 49.000</span>
+                                <span class="text-sm text-slate-400 line-through">Rp 149.000</span>
+                            </div>
+                            <button onclick="openCheckout('shopee-ads')" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md shadow-brand-500/10 hover:shadow-lg flex items-center justify-center gap-2">
+                                <span>Beli Instant & Download Sekarang</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Interactive Simulation (Right) -->
+                    <div class="lg:col-span-7 bg-slate-900 p-5 rounded-2xl border border-slate-800 text-slate-300">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                            <span class="text-xs font-mono text-slate-500">shopee_ads_intelligence.xlsx</span>
+                            <div class="flex space-x-1.5">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-6">💡 Geser tombol untuk beralih dan membandingkan performa periode data iklan secara instan!</p>
+                        
+                        <!-- Interactive Simulator Element -->
+                        <div class="space-y-6">
+                            <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 flex items-center justify-between">
+                                <span class="text-xs font-semibold text-slate-400">Pilih Periode Analisis:</span>
+                                <div class="flex bg-slate-950 p-1 rounded-lg border border-slate-800">
+                                    <button id="ads-btn-prev" onclick="switchAdsPeriod('prev')" class="px-3 py-1.5 rounded-md text-xs font-bold text-white bg-slate-800">Data Sebelumnya</button>
+                                    <button id="ads-btn-new" onclick="switchAdsPeriod('new')" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white">Data Terbaru</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-850 p-4 rounded-xl border border-slate-800 font-mono text-xs">
+                                <div class="flex justify-between border-b border-slate-800 pb-2 text-slate-500">
+                                    <span>Metrik Iklan</span>
+                                    <span>Pencapaian</span>
+                                </div>
+                                <div class="space-y-3 pt-3">
+                                    <div class="flex justify-between">
+                                        <span>Biaya Iklan</span>
+                                        <span id="ads-cost" class="font-bold text-white">Rp 1.200.000</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Omset Penjualan Iklan</span>
+                                        <span id="ads-revenue" class="font-bold text-brand-400">Rp 4.800.000</span>
+                                    </div>
+                                    <div class="flex justify-between border-t border-slate-800 pt-2">
+                                        <span>ROAS (Return on Ad Spend)</span>
+                                        <span id="ads-roas" class="font-bold text-brand-500 text-sm">4.0x (Sangat Sehat)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3: TIKTOK MASTER ENGINE -->
+            <div id="content-tiktok-master" class="tab-content hidden transition-all duration-500">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Text Info (Left) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-md">
+                            New Release
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-950">Tiktok Master Engine</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Membantu seller Tiktok menata tumpukan data transaksi ribuan baris menjadi ringkasan penjualan komprehensif, performa stok, dan optimalisasi iklan video/live dalam level produk tunggal.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Merapikan ribuan baris data penjualan dalam level produk</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Performa produk terpantau dinamis</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Performa Iklan tersaring tepat sasaran</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                <span class="bg-brand-100 text-brand-700 p-0.5 rounded-full mt-0.5">✓</span>
+                                <span>Stok Real Time terproteksi dari oversell</span>
+                            </li>
+                        </ul>
+                        <div class="pt-4 border-t border-slate-100">
+                            <div class="flex items-baseline gap-2 mb-4">
+                                <span class="text-3xl font-extrabold text-slate-900">Rp 99.000</span>
+                                <span class="text-sm text-slate-400 line-through">Rp 299.000</span>
+                            </div>
+                            <button onclick="openCheckout('tiktok-master')" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md shadow-brand-500/10 hover:shadow-lg flex items-center justify-center gap-2">
+                                <span>Beli Instant & Download Sekarang</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Interactive Simulation (Right) -->
+                    <div class="lg:col-span-7 bg-slate-900 p-5 rounded-2xl border border-slate-800 text-slate-300">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                            <span class="text-xs font-mono text-slate-500">tiktok_master_engine.xlsx</span>
+                            <div class="flex space-x-1.5">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">💡 Ganti angka input di bawah ini untuk melihat simulasi perhitungan stok otomatis dan deteksi resiko kehabisan stok!</p>
+                        
+                        <!-- Inputs -->
+                        <div class="grid grid-cols-2 gap-4 mb-5">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 font-semibold mb-1">Target Penjualan Harian (Pcs)</label>
+                                <input type="number" id="tiktok-sales-target" value="150" min="10" max="1000" oninput="calculateTiktokEngine()" class="w-full bg-slate-800 border border-slate-700 text-white font-mono text-xs rounded-lg p-2 focus:ring-1 focus:ring-brand-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 font-semibold mb-1">Sisa Stok Gudang Utama</label>
+                                <input type="number" id="tiktok-stock" value="400" min="1" max="5000" oninput="calculateTiktokEngine()" class="w-full bg-slate-800 border border-slate-700 text-white font-mono text-xs rounded-lg p-2 focus:ring-1 focus:ring-brand-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Forecast Output -->
+                        <div class="overflow-x-auto text-xs font-mono bg-slate-850 p-3 rounded-lg border border-slate-850">
+                            <table class="w-full text-left">
+                                <thead class="text-slate-400 border-b border-slate-800">
+                                    <tr>
+                                        <th class="p-1">Metrik Analisis</th>
+                                        <th class="p-1 text-right">Status Ketahanan Stok</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/50">
+                                    <tr>
+                                        <td class="p-2 text-slate-400">Kecepatan Penjualan per Jam</td>
+                                        <td id="tiktok-velocity" class="p-2 text-right text-white">6.25 Pcs/Jam</td>
+                                    </tr>
+                                    <tr class="bg-brand-950/20">
+                                        <td class="p-2 font-bold text-brand-500">Estimasi Hari Bertahan</td>
+                                        <td id="tiktok-survival-days" class="p-2 text-right text-brand-500 font-bold">2.67 Hari (Butuh Re-stock!)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- TARGET AUDIENS ("COCOK DIGUNAKAN OLEH") SECTION -->
+    <section class="max-w-5xl mx-auto px-4 py-16 border-t border-slate-200">
+        <h3 class="text-2xl md:text-3xl font-extrabold text-slate-950 text-center mb-12">Cocok digunakan oleh:</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Audience 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-md hover:shadow-xl transition-all duration-300">
+                <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">
+                    🏢
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Brand Owner</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">
+                    Kelola performa inventori gudang secara real-time dan tinjau omset kotor menjadi margin profit bersih dalam hitungan menit untuk pengambilan keputusan ekspansi bisnis yang lebih cepat.
+                </p>
+            </div>
+
+            <!-- Audience 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-md hover:shadow-xl transition-all duration-300">
+                <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">
+                    🎯
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Agensi</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">
+                    Sajikan laporan iklan dan penjualan level produk kepada klien secara berkala dengan format yang rapi, profesional, dan mudah dipahami tanpa perlu membuat pivot tabel dari nol setiap waktu.
+                </p>
+            </div>
+
+            <!-- Audience 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-md hover:shadow-xl transition-all duration-300">
+                <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">
+                    🚀
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Marketplace Enthusiast</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">
+                    Sempurnakan analisis pasar produk pemenang Anda di Shopee atau Tiktok dengan data pendukung yang valid. Evaluasi tren penjualan dengan instan tanpa tools berbayar bulanan mahal.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 text-sm border-t border-slate-900">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-2">
+                <div class="bg-brand-600 p-1.5 rounded-lg text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <span class="font-bold text-lg text-white">Sheet<span class="text-brand-500">Forge</span></span>
+            </div>
+            <p class="text-xs">&copy; 2026 SheetForge. Semua hak cipta dilindungi undang-undang. Diuji & Dioptimasi untuk Produktivitas.</p>
+        </div>
+    </footer>
+
+    <!-- STICKY BOTTOM CTA BAR (Shows after scrolling) -->
+    <div id="sticky-cta-bar" class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 p-4 z-40 transform translate-y-full transition-transform duration-300 shadow-2xl">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:block bg-brand-100 p-2 rounded text-brand-700">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <div>
+                    <span id="sticky-prod-name" class="block text-xs font-bold text-slate-900 leading-none">Shopee Master Engine</span>
+                    <span id="sticky-prod-price" class="text-xs font-mono text-slate-500 font-semibold">Rp 99.000</span>
+                </div>
+            </div>
+            <button id="sticky-cta-btn" onclick="triggerStickyBuy()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 px-5 rounded-lg text-xs md:text-sm transition-all shadow-md shadow-brand-500/10 hover:shadow-lg flex items-center gap-1">
+                <span>Beli Sekarang</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- CUSTOM CHECKOUT MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-slate-100 transform scale-95 transition-all duration-300">
+            <!-- Modal Header -->
+            <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
+                <div>
+                    <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Instant Checkout</span>
+                    <h3 id="modal-product-title" class="text-base font-bold text-white mt-0.5">Shopee Master Engine</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white transition-all focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body (Form & Payment) -->
+            <form id="checkout-form" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="modal-product-id" value="">
+                
+                <div class="space-y-1">
+                    <label class="block text-xs font-semibold text-slate-500">Nama Lengkap</label>
+                    <input type="text" id="checkout-name" placeholder="Budi Santoso" required class="w-full border border-slate-200 rounded-lg p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-semibold text-slate-500">Email Utama (Untuk Pengiriman File)</label>
+                    <input type="email" id="checkout-email" placeholder="budi@domain.com" required class="w-full border border-slate-200 rounded-lg p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500">
+                    <p class="text-[10px] text-slate-400">File download dan update gratis akan langsung dikirim ke email ini.</p>
+                </div>
+
+                <!-- Payment Method Simulator -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-semibold text-slate-500">Metode Pembayaran (Simulasi)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="border border-brand-500/50 bg-brand-50/50 p-2.5 rounded-lg flex items-center gap-2 cursor-pointer text-xs font-semibold text-brand-700">
+                            <input type="radio" name="payment" value="qris" checked class="accent-brand-500">
+                            QRIS Instan
+                        </label>
+                        <label class="border border-slate-200 hover:border-slate-300 p-2.5 rounded-lg flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-600">
+                            <input type="radio" name="payment" value="bank" class="accent-brand-500">
+                            Transfer Bank
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pricing Summary -->
+                <div class="bg-slate-50 p-3 rounded-lg flex justify-between items-center text-xs font-mono border border-slate-100">
+                    <span class="text-slate-500">Total Pembayaran:</span>
+                    <span id="modal-product-price" class="font-bold text-slate-900 text-sm">Rp 99.000</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="btn-submit-payment" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                    <span>Bayar & Dapatkan Akses File</span>
+                </button>
+            </form>
+
+            <!-- Success Screen (Initially Hidden) -->
+            <div id="checkout-success" class="p-6 text-center space-y-4 hidden bg-brand-50/50">
+                <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold animate-bounce">✓</div>
+                <div>
+                    <h4 class="text-lg font-bold text-slate-900">Simulasi Pembayaran Berhasil!</h4>
+                    <p class="text-xs text-slate-500 mt-1">Kami juga telah mensimulasikan pengiriman email akses ke <span id="success-email" class="font-semibold text-slate-900"></span></p>
+                </div>
+                
+                <!-- Product Details Box -->
+                <div class="bg-white border border-slate-200 p-4 rounded-xl text-left space-y-2 text-xs">
+                    <div class="flex justify-between border-b border-slate-100 pb-1.5 font-bold text-slate-900">
+                        <span id="success-prod-name"></span>
+                        <span id="success-prod-price"></span>
+                    </div>
+                    <div class="flex justify-between text-slate-500">
+                        <span>Format File:</span>
+                        <span id="success-prod-format" class="font-semibold"></span>
+                    </div>
+                    <div class="flex justify-between text-slate-500">
+                        <span>Ukuran File:</span>
+                        <span id="success-prod-size" class="font-semibold"></span>
+                    </div>
+                </div>
+
+                <!-- Download Link Action -->
+                <div class="pt-2">
+                    <a id="success-download-link" href="#" target="_blank" class="block w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl text-xs tracking-wide transition-all shadow-md">
+                        📥 Download File / Salin Template
+                    </a>
+                    <button onclick="closeCheckoutModal()" class="text-xs text-slate-500 mt-3 hover:underline">Tutup Halaman</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORE SCRIPT LOGIC -->
+    <script>
+        // State Management
+        let currentActiveTab = 'shopee-master';
+        const productDetails = {
+            'shopee-master': { name: 'Shopee Master Engine', price: 'Rp 99.000' },
+            'shopee-ads': { name: 'Shopee Ads Intelligence', price: 'Rp 49.000' },
+            'tiktok-master': { name: 'Tiktok Master Engine', price: 'Rp 99.000' }
+        };
+
+        // Tab Swapping Controller
+        function switchTab(tabId) {
+            currentActiveTab = tabId;
+
+            // 1. Update Tab buttons style
+            document.querySelectorAll('[id^="tab-btn-"]').forEach(btn => {
+                btn.classList.remove('active-tab');
+            });
+            document.getElementById(`tab-btn-${tabId}`).classList.add('active-tab');
+
+            // 2. Hide and show section content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+            const activeContent = document.getElementById(`content-${tabId}`);
+            activeContent.classList.remove('hidden');
+            activeContent.classList.add('block');
+
+            // 3. Update sticky bottom text immediately
+            updateStickyUI();
+        }
+
+        // Live Mockup 1: Shopee Master Engine Simulator
+        let isShopeeSimulated = false;
+        function simulateShopeeMaster() {
+            const table = document.getElementById('shopee-table');
+            const result = document.getElementById('shopee-result');
+            const btn = document.getElementById('shopee-sim-btn');
+
+            if (!isShopeeSimulated) {
+                table.classList.add('opacity-40');
+                result.classList.remove('hidden');
+                btn.innerHTML = `
+                    <svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15H15.617"></path></svg>
+                    <span>Merapikan Data...</span>
+                `;
+                
+                setTimeout(() => {
+                    btn.innerHTML = `
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15H15.617"></path></svg>
+                        <span>Reset Simulasi</span>
+                    `;
+                }, 400);
+
+                isShopeeSimulated = true;
+            } else {
+                table.classList.remove('opacity-40');
+                result.classList.add('hidden');
+                btn.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    <span>Rapikan Data Penjualan</span>
+                `;
+                isShopeeSimulated = false;
+            }
+        }
+
+        // Live Mockup 2: Shopee Ads Intelligence Simulator
+        function switchAdsPeriod(period) {
+            const btnPrev = document.getElementById('ads-btn-prev');
+            const btnNew = document.getElementById('ads-btn-new');
+            const cost = document.getElementById('ads-cost');
+            const revenue = document.getElementById('ads-revenue');
+            const roas = document.getElementById('ads-roas');
+
+            if (period === 'prev') {
+                btnPrev.className = "px-3 py-1.5 rounded-md text-xs font-bold text-white bg-slate-800";
+                btnNew.className = "px-3 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white";
+                cost.textContent = "Rp 1.200.000";
+                revenue.textContent = "Rp 4.800.000";
+                roas.textContent = "4.0x (Sangat Sehat)";
+                roas.className = "font-bold text-brand-500 text-sm";
+            } else {
+                btnPrev.className = "px-3 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white";
+                btnNew.className = "px-3 py-1.5 rounded-md text-xs font-bold text-white bg-slate-800";
+                cost.textContent = "Rp 950.000";
+                revenue.textContent = "Rp 5.700.000";
+                roas.textContent = "6.0x (Sangat Efisien 🚀)";
+                roas.className = "font-bold text-indigo-500 text-sm";
+            }
+        }
+
+        // Live Mockup 3: Tiktok Master Engine Calculation Simulator
+        function calculateTiktokEngine() {
+            const target = parseFloat(document.getElementById('tiktok-sales-target').value) || 1;
+            const stock = parseFloat(document.getElementById('tiktok-stock').value) || 0;
+
+            const velocity = target / 24; // sales per hour
+            const survivalDays = stock / target;
+
+            document.getElementById('tiktok-velocity').textContent = `${velocity.toFixed(2)} Pcs/Jam`;
+            
+            const survivalSpan = document.getElementById('tiktok-survival-days');
+            if (survivalDays < 3) {
+                survivalSpan.textContent = `${survivalDays.toFixed(2)} Hari (Butuh Re-stock! ⚠️)`;
+                survivalSpan.className = "p-2 text-right text-red-500 font-bold";
+            } else {
+                survivalSpan.textContent = `${survivalDays.toFixed(2)} Hari (Aman)`;
+                survivalSpan.className = "p-2 text-right text-brand-500 font-bold";
+            }
+        }
+
+        // Sticky Bottom Bar Controller
+        const stickyBar = document.getElementById('sticky-cta-bar');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const threshold = 550; // Show after leaving Hero section
+
+            if (currentScroll > threshold) {
+                stickyBar.classList.remove('translate-y-full');
+            } else {
+                stickyBar.classList.add('translate-y-full');
+            }
+        });
+
+        function updateStickyUI() {
+            const product = productDetails[currentActiveTab];
+            document.getElementById('sticky-prod-name').textContent = product.name;
+            document.getElementById('sticky-prod-price').textContent = product.price;
+        }
+
+        function triggerStickyBuy() {
+            openCheckout(currentActiveTab);
+        }
+
+        // Checkout Modal Controller
+        function openCheckout(productId) {
+            const product = productDetails[productId];
+            
+            // Set data into modal elements
+            document.getElementById('modal-product-id').value = productId;
+            document.getElementById('modal-product-title').textContent = product.name;
+            document.getElementById('modal-product-price').textContent = product.price;
+
+            // Reset modal form
+            document.getElementById('checkout-form').classList.remove('hidden');
+            document.getElementById('checkout-success').classList.add('hidden');
+            document.getElementById('checkout-name').value = '';
+            document.getElementById('checkout-email').value = '';
+
+            // Open modal overlay
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Lock background scroll
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = ''; // Unlock scroll
+        }
+
+        // Submit Checkout via AJAX (to server.js)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const productId = document.getElementById('modal-product-id').value;
+            const name = document.getElementById('checkout-name').value;
+            const email = document.getElementById('checkout-email').value;
+            const btn = document.getElementById('btn-submit-payment');
+
+            // Button loading animation
+            btn.disabled = true;
+            btn.innerHTML = `
+                <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15H15.617"></path></svg>
+                <span>Memproses Pembayaran...</span>
+            `;
+
+            fetch('/api/checkout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId, name, email })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // Hide form & show success screen
+                    document.getElementById('checkout-form').classList.add('hidden');
+                    const successDiv = document.getElementById('checkout-success');
+                    successDiv.classList.remove('hidden');
+
+                    // Populate success view details
+                    document.getElementById('success-email').textContent = data.emailSentTo;
+                    document.getElementById('success-prod-name').textContent = data.productName;
+                    document.getElementById('success-prod-price').textContent = data.price;
+                    document.getElementById('success-prod-format').textContent = data.format;
+                    document.getElementById('success-prod-size').textContent = data.fileSize;
+                    
+                    // Set download link
+                    const dlLink = document.getElementById('success-download-link');
+                    dlLink.href = data.downloadUrl;
+                }
+            })
+            .catch(err => {
+                console.error("Payment Process Error:", err);
+                btn.innerHTML = '<span>Gagal. Coba lagi</span>';
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

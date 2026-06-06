@@ -1,0 +1,12 @@
+{
+  "name": "sheetforge-marketplace-landing",
+  "version": "1.0.0",
+  "description": "Premium multi-product marketplace spreadsheet landing page",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
